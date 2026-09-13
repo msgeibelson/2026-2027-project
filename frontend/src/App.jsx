@@ -25,6 +25,7 @@ function App() {
     interests: [],
     goals: [],
     club_type: "",
+    affinities: [],
     time_commitment: "",
     recruitment_preference: "",
     experience_level: "",
@@ -95,8 +96,29 @@ function App() {
       ],
     },
     {
+  key: "affinities",
+  step: "04",
+  question: "Are you interested in finding a cultural or identity-based community?",
+  helper: "Select any that apply.",
+  type: "multi",
+  options: [
+    "Black / African Diaspora",
+    "Latino/a/x / Hispanic",
+    "Asian / Asian American",
+    "South Asian",
+    "Middle Eastern / North African",
+    "Indigenous / Native",
+    "Multiracial / Mixed Identity",
+    "LGBTQ+",
+    "International Student Community",
+    "Women / Gender-Based Community",
+    "Other cultural or identity community",
+    "No preference",
+  ],
+},
+    {
       key: "time_commitment",
-      step: "04",
+      step: "05",
       question: "How much time do you want to commit?",
       helper: "Choose the option that best fits your schedule.",
       type: "single",
@@ -110,7 +132,7 @@ function App() {
     },
     {
       key: "recruitment_preference",
-      step: "05",
+      step: "06",
       question: "How do you feel about competitive recruitment?",
       helper: "There's no right answer.",
       type: "single",
@@ -125,7 +147,7 @@ function App() {
     },
     {
       key: "experience_level",
-      step: "06",
+      step: "07",
       question: "What are you looking for in a club?",
       helper: "Choose the option that sounds most like you.",
       type: "single",
@@ -260,6 +282,7 @@ function App() {
       interests: [],
       goals: [],
       club_type: "",
+      affinities:[],
       time_commitment: "",
       recruitment_preference: "",
       experience_level: "",
@@ -311,7 +334,7 @@ function App() {
             <div className="quiz-container">
               <div className="quiz-top">
                 <span className="quiz-number">
-                  {question.step} / 06
+                  {question.step} / 07
                 </span>
 
                 <span className="quiz-progress-text">
