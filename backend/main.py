@@ -3,6 +3,7 @@ from pathlib import Path
 import os, sqlite3, json, base64, binascii
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+from stylist import generate_reply
 
 DB = Path(os.environ.get('STYLE_DB', Path(__file__).with_name('style.sqlite3')))
 app = FastAPI(title='Style Companion — local prototype')
@@ -101,15 +102,34 @@ def delete_folder(folder_id:int):
 def messages():
     with db() as c: return [dict(m) for m in c.execute('SELECT * FROM messages ORDER BY id')]
 
+
 @app.post('/api/messages')
 def chat(m: Message):
-    if not m.content.strip(): raise HTTPException(422,'Enter a message.')
-    # Deliberately a demo, not an AI response. Model integration is milestone 2.
-    reply='Your message has been saved. This is a local interface demo; AI styling and automatic memory extraction are not connected yet. You can edit your style and fit profile or save inspiration in your lookbook now.'
+    if not m.content.strip():
+        raise HTTPException(422, 'Enter a message.')
+
+    profile = get_profile()
+    history = messages()
+
+    reply = generate_reply(
+        profile,
+        history,
+        m.content.strip()
+    )
+
     with db() as c:
-        c.execute('INSERT INTO messages(role,content) VALUES (?,?)',('user',m.content.strip()))
-        c.execute('INSERT INTO messages(role,content) VALUES (?,?)',('assistant',reply))
+        c.execute(
+            'INSERT INTO messages(role,content) VALUES (?,?)',
+            ('user', m.content.strip())
+        )
+
+        c.execute(
+            'INSERT INTO messages(role,content) VALUES (?,?)',
+            ('assistant', reply)
+        )
+
     return messages()
+
 
 @app.delete('/api/messages')
 def clear_chat():
